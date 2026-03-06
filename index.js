@@ -21,7 +21,7 @@ const corsOrigin = allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrig
 
 const io = new Server(server, {
   cors: {
-    origin: corsOrigin,
+    origin: true,
     methods: ['GET', 'POST'],
     credentials: true
   },
@@ -30,7 +30,7 @@ const io = new Server(server, {
 
 // Middleware
 app.use(cors({
-  origin: corsOrigin,
+  origin: true,
   credentials: true
 }));
 app.use(express.json());
